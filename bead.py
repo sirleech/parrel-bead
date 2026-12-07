@@ -11,7 +11,7 @@ hole_diameter = 6.0         # hole through the middle, in mm; sets the size of t
 
 # All percentages of hole_diameter
 diameter_percent = 333.0    # sphere diameter
-flat_percent = 250.0        # width of the top and bottom flats
+flat_percent = 220.0        # width of the top and bottom flats
 knot_hole_percent = 180.0   # width of the knot recess in the top
 knot_inset_percent = 87.0   # depth of that recess
 fillet_percent = 12.4       # radius that rounds the hard edges; 0 turns it off
