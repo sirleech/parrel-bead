@@ -17,3 +17,7 @@ View in CQ-editor (press F5 to render):
 Export `bead.stl` and `bead.step`:
 
     mamba run -n cadquery python bead.py
+
+## License
+
+[MIT](LICENSE)
