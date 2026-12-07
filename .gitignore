@@ -1,0 +1,5 @@
+# Generated from bead.py
+*.stl
+*.step
+__pycache__/
+.DS_Store
