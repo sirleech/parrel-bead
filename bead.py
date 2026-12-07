@@ -12,8 +12,9 @@ hole_diameter = 6.0         # hole through the middle, in mm; sets the size of t
 # All percentages of hole_diameter
 diameter_percent = 333.0    # sphere diameter
 flat_percent = 250.0        # width of the top and bottom flats
-knot_hole_percent = 150.0   # width of the knot recess in the top
+knot_hole_percent = 180.0   # width of the knot recess in the top
 knot_inset_percent = 87.0   # depth of that recess
+fillet_percent = 12.4       # radius that rounds the hard edges; 0 turns it off
 
 if hole_diameter <= 0:
     raise ValueError("hole_diameter must be greater than 0")
@@ -24,6 +25,12 @@ diameter = hole_diameter * diameter_percent / 100
 flat_diameter = hole_diameter * flat_percent / 100
 knot_hole_diameter = hole_diameter * knot_hole_percent / 100
 knot_hole_inset = hole_diameter * knot_inset_percent / 100
+fillet_radius = hole_diameter * fillet_percent / 100
+
+# The ledge the knot sits on is rounded on both edges, so each gets at most half of it
+max_fillet_percent = (knot_hole_percent - 100) / 4
+if not 0 <= fillet_percent < max_fillet_percent:
+    raise ValueError(f"fillet_percent must be at least 0 and below {max_fillet_percent:g}")
 
 # Height left after slicing off both caps so each flat has the requested size
 height = sqrt(diameter**2 - flat_diameter**2)
@@ -42,6 +49,10 @@ bead = sphere.intersect(slab).translate((0, 0, height / 2))
 # which faces up on the bed so it prints without supports
 bead = bead.faces(">Z").workplane().cboreHole(hole_diameter, knot_hole_diameter, knot_hole_inset)
 
+# The hard edges are the ones around the flat faces (top, bottom and knot ledge)
+if fillet_radius:
+    bead = bead.faces("%PLANE").edges().fillet(fillet_radius)
+
 if "show_object" in globals():  # running inside CQ-editor
     show_object(bead, name="bead")
 else:
@@ -50,4 +61,4 @@ else:
     print(f"valid: {bead.val().isValid()}")
     print(f"hole {hole_diameter:.2f} mm, diameter {diameter:.2f} mm, height {height:.2f} mm")
     print(f"flats {flat_diameter:.2f} mm, knot hole {knot_hole_diameter:.2f} mm, "
-          f"inset {knot_hole_inset:.2f} mm")
+          f"inset {knot_hole_inset:.2f} mm, fillet {fillet_radius:.2f} mm")

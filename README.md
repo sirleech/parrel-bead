@@ -6,7 +6,8 @@ and bottom so it sticks to the print bed. The top has a recess for a stopper kno
 Set these at the top of `bead.py`:
 
 - `hole_diameter`: mm; the whole bead scales with it
-- `diameter_percent`, `flat_percent`, `knot_hole_percent`, `knot_inset_percent`:
+- `diameter_percent`, `flat_percent`, `knot_hole_percent`, `knot_inset_percent`,
+  `fillet_percent` (edge rounding radius, 0 to turn off):
   percentages of `hole_diameter`
 
 View in CQ-editor (press F5 to render):
