@@ -1,4 +1,4 @@
-# parrell-bead
+# parrel-bead
 
 A 3D-printable bead written in CadQuery: a sphere with a vertical hole and a flat top
 and bottom so it sticks to the print bed. The top has a recess for a stopper knot.
